@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131b" />
+  <title>PixelReplay — Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PixelReplay home"><span class="brand-mark">▦</span><span>PIXEL<span class="brand-accent">REPLAY</span></span></a>
+      <div class="topbar-right"><span class="save-indicator" id="saveStatus">● SAVED LOCALLY</span><span class="topbar-tag">16 × 16 STUDIO</span></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">PIXEL DRAWING TOOL</p><h1>Draw something small.<br /><em>Watch it take shape.</em></h1><p class="intro-copy">A simple 16 × 16 editor. Draw with the mouse, undo a stroke, or replay your work.</p></div>
+      <div class="intro-stats"><div><strong id="pixelCount">0</strong><span>COLORED PIXELS</span></div><div><strong>256</strong><span>PIXEL GRID</span></div></div>
+    </section>
+
+    <section class="workspace" aria-label="Pixel art workspace">
+      <aside class="panel tools-panel">
+        <div class="panel-heading"><span>01 / TOOLS</span><span class="tiny-dot"></span></div>
+        <div class="tool-list">
+          <button class="tool-button active" id="paintTool" type="button" aria-pressed="true"><span class="tool-icon">✎</span><span>Brush</span><kbd>B</kbd></button>
+          <button class="tool-button" id="eraserTool" type="button" aria-pressed="false"><span class="tool-icon">▱</span><span>Eraser</span><kbd>E</kbd></button>
+        </div>
+        <div class="section-rule"></div>
+        <div class="subheading">COLOR PALETTE</div>
+        <div class="palette" id="palette" aria-label="Color palette">
+          <button class="swatch selected" data-color="#f5f1e8" style="--swatch:#f5f1e8" aria-label="Ivory" title="Ivory"></button>
+          <button class="swatch" data-color="#ff5c5c" style="--swatch:#ff5c5c" aria-label="Coral" title="Coral"></button>
+          <button class="swatch" data-color="#ffad5a" style="--swatch:#ffad5a" aria-label="Orange" title="Orange"></button>
+          <button class="swatch" data-color="#f4d35e" style="--swatch:#f4d35e" aria-label="Yellow" title="Yellow"></button>
+          <button class="swatch" data-color="#6bd6a5" style="--swatch:#6bd6a5" aria-label="Mint" title="Mint"></button>
+          <button class="swatch" data-color="#53b7e8" style="--swatch:#53b7e8" aria-label="Blue" title="Blue"></button>
+          <button class="swatch" data-color="#8878ed" style="--swatch:#8878ed" aria-label="Purple" title="Purple"></button>
+          <button class="swatch" data-color="#ed82bd" style="--swatch:#ed82bd" aria-label="Pink" title="Pink"></button>
+          <button class="swatch" data-color="#26334a" style="--swatch:#26334a" aria-label="Navy" title="Navy"></button>
+          <button class="swatch" data-color="#11151e" style="--swatch:#11151e" aria-label="Ink" title="Ink"></button>
+        </div>
+        <label class="custom-color-label" for="customColor">CUSTOM COLOR <input id="customColor" type="color" value="#f5f1e8" /></label>
+        <div class="section-rule"></div>
+        <div class="subheading">ACTIVE COLOR</div>
+        <div class="active-color-row"><span class="active-color-chip" id="activeColorChip"></span><code id="activeColorValue">#F5F1E8</code></div>
+        <p class="hint">Tip: hold and drag to paint a full stroke. Use <kbd>Ctrl</kbd> + <kbd>Z</kbd> to undo.</p>
+      </aside>
+
+      <section class="panel canvas-panel">
+        <div class="canvas-heading"><div><div class="panel-heading"><span>02 / ARTBOARD</span><span class="board-live">● LIVE</span></div><h2>Untitled drawing</h2></div><span class="dimension-label">16 × 16 PX</span></div>
+        <div class="board-wrap"><div id="pixelGrid" class="pixel-grid" role="grid" aria-label="16 by 16 pixel art grid"></div></div>
+        <div class="canvas-footer"><span><span class="key-dot"></span> LEFT CLICK + DRAG TO DRAW</span><span id="cursorPosition">X: — &nbsp; Y: —</span></div>
+      </section>
+
+      <aside class="panel history-panel">
+        <div class="panel-heading"><span>03 / HISTORY</span><span class="history-count" id="historyCount">0 ACTIONS</span></div>
+        <div class="history-controls"><button class="secondary-button" id="undoButton" type="button" disabled>↶ <span>Undo</span></button><button class="secondary-button" id="redoButton" type="button" disabled>↷ <span>Redo</span></button></div>
+        <div class="section-rule"></div>
+        <div class="subheading">TIME-LAPSE REPLAY</div>
+        <p class="history-description">Watch your artwork come together, one recorded cell at a time.</p>
+        <div class="speed-control"><label for="replaySpeed">PLAYBACK SPEED</label><select id="replaySpeed"><option value="1">1× — Relaxed</option><option value="2">2× — Quick</option><option value="4">4× — Fast</option></select></div>
+        <button class="replay-button" id="replayButton" type="button"><span>▶</span> Replay artwork</button>
+        <button class="stop-button" id="stopReplayButton" type="button" hidden>■ Stop replay</button>
+        <div class="replay-progress"><div class="progress-track"><div id="progressFill"></div></div><div class="progress-labels"><span id="replayStatus">READY TO REPLAY</span><span id="progressText">0%</span></div></div>
+        <div class="section-rule"></div>
+        <div class="subheading">BOARD ACTIONS</div>
+        <button class="clear-button" id="clearButton" type="button">⌫ <span>Clear board</span></button>
+        <p class="hint small-hint">Your artwork and history are saved automatically in this browser.</p>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>PIXELREPLAY <span class="footer-muted">/ A SMALL PIXEL DRAWING EXPERIMENT</span></span><span>VANILLA JS · NO CANVAS · NO LIBRARIES</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
