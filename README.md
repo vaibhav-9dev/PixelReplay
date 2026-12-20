@@ -2,6 +2,8 @@
 
 PixelReplay is a small browser-based pixel editor. It uses a 16 × 16 grid of regular HTML elements, so every pixel is a DOM element styled with CSS. The project is written in plain HTML, CSS and JavaScript. It does not use Canvas, React or a drawing library.
 
+# Live Link
+https://pixelreplay-eight.vercel.app/
 ## 1. Run the project
 
 No installation or build step is needed.
